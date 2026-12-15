@@ -1,0 +1,71 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "com.sunchay/mcp",
+    "title": "Sunchay",
+    "description": "Personal memory & knowledge base. Save, search, cite bookmarks, articles, PDFs, highlights & notes.",
+    "version": "1.2.0",
+    "websiteUrl": "https://sunchay.com/features/mcp",
+    "icons": [
+        {
+            "src": "https://sunchay.com/apple-touch-icon.png",
+            "mimeType": "image/png",
+            "sizes": ["180x180"]
+        },
+        {
+            "src": "https://sunchay.com/logo-round.svg",
+            "mimeType": "image/svg+xml",
+            "sizes": ["any"],
+            "theme": "light"
+        },
+        {
+            "src": "https://sunchay.com/logo-round-dark.svg",
+            "mimeType": "image/svg+xml",
+            "sizes": ["any"],
+            "theme": "dark"
+        }
+    ],
+    "repository": {
+        "url": "https://github.com/Pancham97/sunchay-mcp",
+        "source": "github",
+        "id": "1493050534"
+    },
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://sunchay.com/mcp"
+        }
+    ],
+    "packages": [
+        {
+            "registryType": "npm",
+            "registryBaseUrl": "https://registry.npmjs.org",
+            "identifier": "@sunchay/mcp",
+            "version": "1.2.0",
+            "runtimeHint": "npx",
+            "transport": {
+                "type": "stdio"
+            },
+            "environmentVariables": [
+                {
+                    "name": "SUNCHAY_API_TOKEN",
+                    "description": "Personal Sunchay MCP token from sunchay.com/connectors/mcp.",
+                    "isRequired": true,
+                    "isSecret": true,
+                    "placeholder": "sunchay_ext_..."
+                },
+                {
+                    "name": "SUNCHAY_READ_ONLY",
+                    "description": "Restrict the local stdio server to read-only tools and resources (true or false).",
+                    "isRequired": false,
+                    "default": "false"
+                },
+                {
+                    "name": "SUNCHAY_BASE_URL",
+                    "description": "Sunchay server origin URL.",
+                    "isRequired": false,
+                    "default": "https://sunchay.com"
+                }
+            ]
+        }
+    ]
+}

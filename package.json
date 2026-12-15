@@ -1,0 +1,57 @@
+{
+    "name": "@sunchay/mcp",
+    "version": "1.2.0",
+    "mcpName": "com.sunchay/mcp",
+    "description": "Personal memory, bookmark manager, and cited knowledge base. Save URLs, read-later articles, PDFs, highlights, and notes, and retrieve them by meaning. Excludes YouTube API data.",
+    "keywords": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "bookmarks",
+        "knowledge-base",
+        "memory",
+        "rag",
+        "sunchay"
+    ],
+    "homepage": "https://sunchay.com/features/mcp",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Pancham97/sunchay-mcp.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Pancham97/sunchay-mcp/issues"
+    },
+    "license": "MIT",
+    "type": "module",
+    "files": [
+        "dist",
+        "server.json",
+        "README.md",
+        "SECURITY.md",
+        "LICENSE"
+    ],
+    "bin": {
+        "sunchay-mcp": "./dist/cli.js"
+    },
+    "exports": {
+        ".": "./dist/index.js"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "scripts": {
+        "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+        "prepack": "npm run build",
+        "test": "node --import tsx --test src/*.test.ts",
+        "typecheck": "tsc -p tsconfig.json --noEmit"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "@types/node": "22.10.2",
+        "tsx": "4.19.2",
+        "typescript": "5.7.2"
+    }
+}
